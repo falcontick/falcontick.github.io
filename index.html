@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FalconTick — Automate every tick</title>
+<meta name="description" content="FalconTick builds, hosts and monitors trading automation: TradingView alerts to crypto exchanges and brokers like Interactive Brokers, with risk limits and 24/7 monitoring.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="FalconTick — Automate every tick">
+<meta property="og:description" content="From TradingView alert to live order — instantly. Trading automation, built, hosted & monitored.">
+<meta property="og:image" content="https://falcontick.com/og-image.png">
+<meta property="og:url" content="https://falcontick.com/">
+<style>
+  :root{--navy:#0B2545;--navy2:#13315C;--gold:#D99A00;--ink:#1B2433;--muted:#5B6678;--line:#E3E8EF;--bg:#F6F8FB}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Avenir Next","Segoe UI",Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{background:var(--navy);color:#fff}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:22px;letter-spacing:-.3px}
+  .brand .t{color:var(--gold)}
+  nav .links a{color:#C9D3E3;text-decoration:none;margin-left:24px;font-size:15px}
+  nav .links a:hover{color:#fff}
+  .hero{padding:72px 0 96px;text-align:center}
+  .hero h1{font-size:clamp(40px,6vw,64px);line-height:1.1;letter-spacing:-1px;color:var(--gold)}
+  .hero p.sub{font-size:clamp(18px,2.4vw,24px);color:#C9D3E3;margin:18px auto 0;max-width:720px}
+  .btn{display:inline-block;margin-top:36px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;padding:14px 28px;border-radius:10px}
+  .btn:hover{filter:brightness(1.08)}
+  section{padding:72px 0}
+  section.alt{background:var(--bg)}
+  h2{font-size:32px;color:var(--navy);letter-spacing:-.5px;text-align:center}
+  .lead{text-align:center;color:var(--muted);max-width:680px;margin:10px auto 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+  .card h3{color:var(--navy);font-size:20px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15.5px}
+  .icon{width:42px;height:42px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px}
+  .step{position:relative;padding:26px 26px 26px 26px;border-left:3px solid var(--gold);background:#fff;border-radius:0 12px 12px 0}
+  .step:before{counter-increment:s;content:"0" counter(s);font-weight:700;color:var(--gold);font-size:14px;letter-spacing:1px}
+  .step h3{color:var(--navy);font-size:18px;margin:4px 0 6px}
+  .step p{color:var(--muted);font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:15px;color:var(--navy)}
+  .small{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+  ul.rules{list-style:none;max-width:720px;margin:32px auto 0}
+  ul.rules li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative}
+  ul.rules li:before{content:"";position:absolute;left:4px;top:20px;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--gold)}
+  .contact{background:var(--navy);color:#fff;text-align:center}
+  .contact h2{color:#fff}
+  .contact .lead{color:#C9D3E3}
+  .contact a.mail{display:inline-block;margin-top:24px;font-size:22px;font-weight:700;color:var(--gold);text-decoration:none}
+  footer{background:#071A33;color:#8C9AB0;font-size:13px;padding:28px 0}
+  footer p{max-width:860px;margin:0 auto 8px;text-align:center}
+  @media (max-width:640px){nav .links{display:none}.hero{padding:48px 0 72px}section{padding:56px 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#" aria-label="FalconTick home">
+        <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><text x="9" y="76" font-size="66" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-weight="700" fill="#0B2545">F</text><text x="49" y="76" font-size="66" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-weight="700" fill="#D99A00">T</text><path d="M86 11 L94 25 L78 25 Z" fill="#D99A00"/></svg>
+        <span>Falcon<span class="t">Tick</span></span>
+      </a>
+      <div class="links"><a href="#what">What we do</a><a href="#how">How it works</a><a href="#trust">Our rules</a><a href="#contact">Contact</a></div>
+    </nav>
+    <div class="hero">
+      <h1>Automate every tick.</h1>
+      <p class="sub">From TradingView alert to live order — instantly. We build, host and monitor trading automation for your own strategy.</p>
+      <a class="btn" href="mailto:hello@falcontick.com?subject=Trading%20automation%20enquiry">Tell us what you want to automate</a>
+    </div>
+  </div>
+</header>
+
+<section id="what">
+  <div class="wrap">
+    <h2>Built, hosted &amp; monitored</h2>
+    <p class="lead">Most bots work on day one and quietly break later. We take care of the whole journey.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D99A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+        <h3>Build</h3>
+        <p>We turn your TradingView alerts or rules into a working bot — with position limits, max-loss stops and order checks built in.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D99A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+        <h3>Host</h3>
+        <p>Your bot runs on a dedicated cloud server, not your laptop. No missed alerts because your computer went to sleep.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D99A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Monitor</h3>
+        <p>24/7 health checks, instant alerts if anything fails, and a clear log of every order your bot sends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><h3>Tell us your setup</h3><p>Your strategy or alerts, your exchange or broker, and your risk limits. You keep full control of the rules.</p></div>
+      <div class="step"><h3>We build &amp; test</h3><p>We build the bot and test it on a demo or paper account first. You see every order before going live.</p></div>
+      <div class="step"><h3>Go live, stay watched</h3><p>We host it and monitor it 24/7. Fixes and updates are part of the service.</p></div>
+    </div>
+    <div class="chips">
+      <span class="chip">TradingView alerts</span><span class="chip">Crypto exchanges</span><span class="chip">Interactive Brokers</span><span class="chip">Charles Schwab</span><span class="chip">Python &amp; REST / WebSocket APIs</span>
+    </div>
+    <p class="small">Platform names are trademarks of their owners. FalconTick is independent and not affiliated with them.</p>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="wrap">
+    <h2>Our rules</h2>
+    <p class="lead">Simple promises we keep with every client.</p>
+    <ul class="rules">
+      <li><strong>We never hold your money.</strong> Funds always stay in your own exchange or broker account.</li>
+      <li><strong>Trade-only API keys.</strong> We ask for keys without withdrawal permission, so funds cannot be moved out.</li>
+      <li><strong>Your strategy, not ours.</strong> We automate your rules. We don't sell signals or tell you what to trade.</li>
+      <li><strong>No profit promises.</strong> Automation makes trading consistent — it does not make it risk-free.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's automate your trading</h2>
+    <p class="lead">Tell us what you trade, where, and what you want the bot to do. We reply within 24 hours.</p>
+    <a class="mail" href="mailto:hello@falcontick.com?subject=Trading%20automation%20enquiry">hello@falcontick.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>FalconTick provides software development, hosting and monitoring services only. We are not a broker, investment adviser or fund manager, we do not provide investment advice, and we never hold client funds. Trading involves substantial risk of loss; past performance does not guarantee future results.</p>
+    <p>© 2026 FalconTick · <a href="mailto:hello@falcontick.com">hello@falcontick.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
