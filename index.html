@@ -24,6 +24,9 @@
   nav .links a{color:#C9D3E3;text-decoration:none;margin-left:24px;font-size:15px}
   nav .links a:hover{color:#fff}
   .hero{padding:72px 0 96px;text-align:center}
+  .hero-logo{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:28px}
+  .hero-name{font-size:28px;font-weight:700;letter-spacing:-.5px;color:#fff}
+  .hero-name span{color:var(--gold)}
   .hero h1{font-size:clamp(40px,6vw,64px);line-height:1.1;letter-spacing:-1px;color:var(--gold)}
   .hero p.sub{font-size:clamp(18px,2.4vw,24px);color:#C9D3E3;margin:18px auto 0;max-width:720px}
   .btn{display:inline-block;margin-top:36px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;padding:14px 28px;border-radius:10px}
@@ -54,7 +57,8 @@
   .contact a.mail{display:inline-block;margin-top:24px;font-size:22px;font-weight:700;color:var(--gold);text-decoration:none}
   footer{background:#071A33;color:#8C9AB0;font-size:13px;padding:28px 0}
   footer p{max-width:860px;margin:0 auto 8px;text-align:center}
-  @media (max-width:640px){nav .links{display:none}.hero{padding:48px 0 72px}section{padding:56px 0}}
+  .hero-logo{display:none}
+  @media (max-width:640px){nav{display:none}.hero-logo{display:flex}.hero{padding:44px 0 64px}section{padding:56px 0}}
 </style>
 </head>
 <body>
@@ -69,6 +73,10 @@
       <div class="links"><a href="#what">What we do</a><a href="#how">How it works</a><a href="#trust">Our rules</a><a href="#contact">Contact</a></div>
     </nav>
     <div class="hero">
+      <div class="hero-logo" aria-hidden="true">
+        <svg width="76" height="76" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff"/><text x="9" y="76" font-size="66" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-weight="700" fill="#0B2545">F</text><text x="49" y="76" font-size="66" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-weight="700" fill="#D99A00">T</text><path d="M86 11 L94 25 L78 25 Z" fill="#D99A00"/></svg>
+        <div class="hero-name">Falcon<span>Tick</span></div>
+      </div>
       <h1>Automate every tick.</h1>
       <p class="sub">From TradingView alert to live order — instantly. We build, host and monitor trading automation for your own strategy.</p>
       <a class="btn" href="mailto:hello@falcontick.com?subject=Trading%20automation%20enquiry">Tell us what you want to automate</a>
