@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Liquidation Price Calculator (Futures) | FalconTick</title>
+<meta name="description" content="Free crypto liquidation price calculator for USDT perpetual futures: entry price, leverage and maintenance margin give an estimated liquidation price for longs and shorts.">
+<link rel="canonical" href="https://falcontick.com/tools/crypto-liquidation-price-calculator/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Crypto Liquidation Price Calculator (Futures)"><meta property="og:description" content="Free crypto liquidation price calculator for USDT perpetual futures: entry price, leverage and maintenance margin give an estimated liquidation price for longs and shorts.">
+<meta property="og:image" content="https://falcontick.com/og-image.png"><meta property="og:url" content="https://falcontick.com/tools/crypto-liquidation-price-calculator/">
+<link rel="stylesheet" href="/tools/tools.css"></head><body>
+<header><div class="wrap"><nav><a class="brand" href="/">Falcon<span>Tick</span></a>
+<div class="links"><a href="/tools/">Free tools</a><a href="/#demos">Demos</a><a href="https://falcontick.gumroad.com/l/webhook-bot-pro">Bot Pro</a><a href="/#contact">Contact</a></div></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="/">FalconTick</a> › <a href="/tools/">Free tools</a> › Liquidation price</div><h1>Crypto Liquidation Price Calculator (Futures)</h1><p class="intro">Estimate where a leveraged crypto futures position would be liquidated. For isolated-margin USDT perpetual contracts (Binance, Bybit, OKX style).</p><div class="calc"><div class="box"><h2>Your numbers</h2>
+<label for="side">Position</label><select id="side"><option value="long">Long</option><option value="short">Short</option></select>
+<label for="entry">Entry price ($)</label><input id="entry" type="number" inputmode="decimal" value="60000" step="any">
+<div class="row2"><div><label for="lev">Leverage (x)</label><input id="lev" type="number" inputmode="decimal" value="10" min="1" step="any"></div>
+<div><label for="mmr">Maintenance margin (%)</label><input id="mmr" type="number" inputmode="decimal" value="0.5" step="any"><div class="hint">Often 0.4–1% for BTC; check your exchange.</div></div></div></div><div class="box"><h2>Result</h2><div class="res" id="out"></div></div></div><div class="content"><h2>How it is estimated</h2>
+<div class="formula">Long:  Liq ≈ Entry × (1 − 1/Leverage + MMR)<br>Short: Liq ≈ Entry × (1 + 1/Leverage − MMR)</div>
+<p>MMR is the maintenance margin rate. This is a simplified isolated-margin formula: it ignores trading fees, funding payments and tiered margin for large positions, so the exchange's real liquidation price will be a little different — usually slightly closer to your entry.</p>
+<h2>Example</h2>
+<p>Long BTC at $60,000 with 10x leverage and 0.5% maintenance margin: 60,000 × (1 − 0.10 + 0.005) = <b>$54,300</b>, a move of about 9.5% against you.</p>
+<h2>Leverage vs. distance to liquidation (long, MMR 0.5%)</h2>
+<table style="width:100%;border-collapse:collapse;margin:8px 0 12px"><tr><th style="text-align:left;border-bottom:1px solid var(--line);padding:6px">Leverage</th><th style="text-align:left;border-bottom:1px solid var(--line);padding:6px">Price drop to liquidation</th></tr>
+<tr><td style="padding:6px">2x</td><td style="padding:6px">≈ 49.5%</td></tr><tr><td style="padding:6px">5x</td><td style="padding:6px">≈ 19.5%</td></tr><tr><td style="padding:6px">10x</td><td style="padding:6px">≈ 9.5%</td></tr><tr><td style="padding:6px">25x</td><td style="padding:6px">≈ 3.5%</td></tr><tr><td style="padding:6px">50x</td><td style="padding:6px">≈ 1.5%</td></tr></table>
+<h2>FAQ</h2>
+<p><b>Cross margin?</b> With cross margin the whole account balance supports the position, so liquidation depends on your total balance — this calculator is for isolated margin.</p>
+<p><b>Does a stop-loss help?</b> A stop-loss placed well before the liquidation price closes the trade with a smaller, planned loss instead of a liquidation.</p></div><div class="cta"><div><b>Automate the trade, keep the limits</b>
+<p>Webhook Bot Pro turns your TradingView alerts into Binance, Bybit or OKX orders — with max order size, daily loss stop, kill switch and Telegram control built in.</p></div>
+<a href="https://falcontick.gumroad.com/l/webhook-bot-pro">See Bot Pro →</a></div><p class="more"><b>More free calculators:</b> <a href="/tools/position-size-calculator/">Position size</a> <a href="/tools/forex-lot-size-calculator/">Forex lot size</a> <a href="/tools/risk-reward-calculator/">Risk / reward</a> <a href="/tools/crypto-profit-calculator/">Crypto profit</a></p></main><script src="/tools/calc.js"></script><script>
+function v(id){var e=document.getElementById(id);return e?parseFloat(e.value):NaN}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function num(n,d){return fmt(n,d)} function usd(n){return (n<0?'−$':'$')+fmt(Math.abs(n),2)} function pct(n){return fmt(n,2)+'%'}
+var out=document.getElementById('out');
+function err(m){out.innerHTML='<p class="err">'+m+'</p>'}
+function note(m){out.innerHTML+='<p class="hint" style="margin-top:8px">⚠️ '+m+'</p>'}
+function show(rows){out.innerHTML=rows.map(function(r){return '<div class="r'+(r[2]?' main':'')+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')}
+function calc(){ var x=FTCalc.liquidation(document.getElementById('side').value,v('entry'),v('lev'),v('mmr'));
+if(!x) return err('Enter a positive entry price and leverage of at least 1.'); if(x.error) return err(x.error);
+show([['Estimated liquidation price',usd(x.price),1],['Price move to liquidation',pct(x.movePct)],['Initial margin',pct(x.initialMarginPct)]]); }
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc)});calc();
+</script>
+<footer><div class="wrap">
+<p>These calculators are free educational tools. Results are estimates and may differ from your broker or exchange. Nothing on this site is investment advice. FalconTick provides software only; we are not a broker or adviser and never hold client funds. Trading involves substantial risk of loss.</p>
+<p>© 2026 FalconTick · <a href="/tools/">Free tools</a> · <a href="mailto:hello@falcontick.com">hello@falcontick.com</a></p>
+</div></footer></body></html>
