@@ -57,6 +57,15 @@
   .contact a.mail{display:inline-block;margin-top:24px;font-size:22px;font-weight:700;color:var(--gold);text-decoration:none}
   footer{background:#071A33;color:#8C9AB0;font-size:13px;padding:28px 0}
   footer p{max-width:860px;margin:0 auto 8px;text-align:center}
+  .demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;margin-top:40px}
+  .demo{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .demo video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+  .demo .body{padding:20px 22px 24px}
+  .demo h3{color:var(--navy);font-size:19px;margin-bottom:6px}
+  .demo p{color:var(--muted);font-size:15px}
+  .demo a.code{display:inline-block;margin-top:12px;color:var(--navy);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold)}
+  .center{text-align:center;margin-top:28px}
+  .center a{color:var(--navy);font-weight:700}
   .hero-logo{display:none}
   @media (max-width:640px){nav{display:none}.hero-logo{display:flex}.hero{padding:44px 0 64px}section{padding:56px 0}}
 </style>
@@ -70,7 +79,7 @@
         <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><text x="9" y="76" font-size="66" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-weight="700" fill="#0B2545">F</text><text x="49" y="76" font-size="66" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-weight="700" fill="#D99A00">T</text><path d="M86 11 L94 25 L78 25 Z" fill="#D99A00"/></svg>
         <span>Falcon<span class="t">Tick</span></span>
       </a>
-      <div class="links"><a href="#what">What we do</a><a href="#how">How it works</a><a href="#trust">Our rules</a><a href="#contact">Contact</a></div>
+      <div class="links"><a href="#what">What we do</a><a href="#how">How it works</a><a href="#demos">Demos</a><a href="#trust">Our rules</a><a href="#contact">Contact</a></div>
     </nav>
     <div class="hero">
       <div class="hero-logo" aria-hidden="true">
@@ -123,7 +132,33 @@
   </div>
 </section>
 
-<section id="trust">
+<section id="demos">
+  <div class="wrap">
+    <h2>See it working</h2>
+    <p class="lead">Two short demos on test accounts — no real money. The full code is open on GitHub.</p>
+    <div class="demos">
+      <div class="demo">
+        <video controls preload="none" poster="media/demo1.jpg" playsinline><source src="media/demo1.mp4" type="video/mp4"></video>
+        <div class="body">
+          <h3>TradingView alert → crypto exchange</h3>
+          <p>Alerts become testnet orders with safety checks: secret key, allowed symbols, max order size, daily limit, duplicate-alert blocking and a kill switch. Live status page and Telegram messages.</p>
+          <a class="code" href="https://github.com/falcontick/trading-automation-demos/tree/main/demo1-tv-webhook-bot" rel="noopener" target="_blank">View the code</a>
+        </div>
+      </div>
+      <div class="demo">
+        <video controls preload="none" poster="media/demo2.jpg" playsinline><source src="media/demo2.mp4" type="video/mp4"></video>
+        <div class="body">
+          <h3>TradingView alert → US stock orders</h3>
+          <p>Alerts become orders on an Alpaca paper account. Checks market hours, blocks accidental short selling and over-limit orders, waits for the fill and reports every result.</p>
+          <a class="code" href="https://github.com/falcontick/trading-automation-demos/tree/main/demo2-tv-alpaca-bot" rel="noopener" target="_blank">View the code</a>
+        </div>
+      </div>
+    </div>
+    <p class="center">Free TradingView script: <a href="https://github.com/falcontick/trading-automation-demos/tree/main/tradingview-webhook-alert-builder" rel="noopener" target="_blank">Webhook Alert Builder</a> — builds clean JSON alert messages with a duplicate-safe ID.</p>
+  </div>
+</section>
+
+<section id="trust" class="alt">
   <div class="wrap">
     <h2>Our rules</h2>
     <p class="lead">Simple promises we keep with every client.</p>
