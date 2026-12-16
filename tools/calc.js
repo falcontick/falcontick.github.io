@@ -65,5 +65,19 @@
              breakevenPrice: buyPrice / Math.pow(1 - f, 2) };
   };
 
+  /* 6. Compound interest with monthly contributions (added at the end of each month).
+     Compounding n times a year is turned into an equivalent monthly rate. */
+  C.compound = function (principal, monthly, ratePct, years, perYear) {
+    if (!(principal >= 0) || !(monthly >= 0) || !(years > 0) || years > 100 || !(perYear > 0) || !isFinite(ratePct) || ratePct <= -100) return null;
+    if (principal === 0 && monthly === 0) return null;
+    var r = ratePct / 100, m = Math.pow(1 + r / perYear, perYear / 12) - 1;
+    var bal = principal, paid = principal, rows = [], months = Math.round(years * 12);
+    for (var i = 1; i <= months; i++) {
+      bal = bal * (1 + m) + monthly; paid += monthly;
+      if (i % 12 === 0 || i === months) rows.push({ year: Math.ceil(i / 12), balance: bal, paid: paid, interest: bal - paid });
+    }
+    return { balance: bal, paid: paid, interest: bal - paid, monthlyRatePct: m * 100, rows: rows };
+  };
+
   if (typeof module !== "undefined" && module.exports) module.exports = C; else root.FTCalc = C;
 })(this);
